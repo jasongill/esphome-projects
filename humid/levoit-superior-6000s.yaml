@@ -159,7 +159,9 @@ binary_sensor:
     icon: mdi:window-open
   - platform: levoit
     levoit: levoit_id
-    name: "Water Level"
+    # Reported empty-tank flag, not a water-level measurement. May remain set
+    # after refilling until the unit is turned on.
+    name: "Empty Tank Reported"
     type: water_tank_empty
     icon: mdi:waves-arrow-up
   - platform: levoit

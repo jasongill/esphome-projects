@@ -38,8 +38,10 @@ uart:
 
 external_components:
   - source:
-      type: local
-      path: components
+      type: git
+      url: https://github.com/tuct/levoit.git
+      # Upstream main after PRs #176 and #183 merged.
+      ref: ddd033a73aef75a51e19e0d83d26a29b4fd6556b
     components: [levoit]
 
 levoit:
@@ -81,6 +83,10 @@ number:
     name: "Timer"
     type: timer
     icon: mdi:timer-outline
+    min_value: 0
+    max_value: 12
+    step: 1
+    unit_of_measurement: h
   - platform: levoit
     levoit: levoit_id
     name: "Humidity Target"
@@ -118,6 +124,7 @@ sensor:
     levoit: levoit_id
     name: "Timer Remaining"
     type: timer_current
+    unit_of_measurement: h
 
 select:
   - platform: levoit
@@ -130,7 +137,7 @@ select:
     name: "Humidity Mode"
     type: humidity_subtype
     icon: mdi:water-percent
-  # Remembered only — applied when Dry mode is selected on the fan entity.
+  # Applies immediately while drying; otherwise remembered for the next Dry request.
   - platform: levoit
     levoit: levoit_id
     name: "Dry Level"
